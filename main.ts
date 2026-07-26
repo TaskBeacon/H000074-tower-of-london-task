@@ -25,9 +25,9 @@ import {
 type Settings = TaskSettings & Record<string, unknown>;
 const TASK_ID = "H000074-tower-of-london-task";
 
-async function loadText(path: string) {
-  const response = await fetch(new URL(path, import.meta.url));
-  if (!response.ok) throw new Error(`Failed to load ${path}`);
+async function loadText(url: URL, label: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Failed to load ${label}`);
   return response.text();
 }
 
@@ -120,8 +120,14 @@ function buildTrials(
 
 export async function main(root: HTMLElement) {
   const [yamlText, csvText] = await Promise.all([
-    loadText("./config/config.yaml"),
-    loadText("./assets/problems.csv")
+    loadText(
+      new URL("./config/config.yaml", import.meta.url),
+      "./config/config.yaml"
+    ),
+    loadText(
+      new URL("./assets/problems.csv", import.meta.url),
+      "./assets/problems.csv"
+    )
   ]);
   const parsed = parsePsyflowConfig(yamlText, import.meta.url);
   const problems = validateProblems(parseCsvRows<ProblemRow>(csvText));
