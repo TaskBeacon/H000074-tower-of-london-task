@@ -1,0 +1,16 @@
+id: H000074
+slug: tower-of-london-task
+title: Tower of London Task
+acquisition: behavior
+variant: html
+cognitive_domain: [executive-function, planning, problem-solving]
+maturity: draft
+version: {release_tag: v0.1.0}
+contracts: {taps: v0.2.0}
+runtime: {profile: web}
+evidence:
+  - https://doi.org/10.1016/0028-3932(90)90137-D
+  - https://doi.org/10.1016/j.neuroimage.2010.06.016
+  - https://doi.org/10.1073/pnas.94.24.13293
+maintainer: [TaskBeacon]
+

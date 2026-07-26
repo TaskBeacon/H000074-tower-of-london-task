@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+  <rect width="1000" height="650" fill="#ffffff"/>
+  <text x="500" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#20252b">GOAL</text>
+  <line x1="225" y1="230" x2="775" y2="230" stroke="#20252b" stroke-width="14" stroke-linecap="round"/><line x1="310" y1="222" x2="310" y2="12" stroke="#20252b" stroke-width="12" stroke-linecap="round"/><line x1="500" y1="222" x2="500" y2="76" stroke="#20252b" stroke-width="12" stroke-linecap="round"/><line x1="690" y1="222" x2="690" y2="140" stroke="#20252b" stroke-width="12" stroke-linecap="round"/><circle cx="310" cy="188" r="29" fill="#2a9d6f" stroke="#171a1f" stroke-width="5"/><circle cx="310" cy="124" r="29" fill="#d9473f" stroke="#171a1f" stroke-width="5"/><circle cx="690" cy="188" r="29" fill="#2f70d0" stroke="#171a1f" stroke-width="5"/>
+  <line x1="140" y1="325" x2="860" y2="325" stroke="#cfd4da" stroke-width="3"/>
+  <text x="500" y="372" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#20252b">START</text>
+  <line x1="225" y1="552" x2="775" y2="552" stroke="#20252b" stroke-width="14" stroke-linecap="round"/><line x1="310" y1="544" x2="310" y2="334" stroke="#20252b" stroke-width="12" stroke-linecap="round"/><line x1="500" y1="544" x2="500" y2="398" stroke="#20252b" stroke-width="12" stroke-linecap="round"/><line x1="690" y1="544" x2="690" y2="462" stroke="#20252b" stroke-width="12" stroke-linecap="round"/><circle cx="310" cy="510" r="29" fill="#2f70d0" stroke="#171a1f" stroke-width="5"/><circle cx="310" cy="446" r="29" fill="#2a9d6f" stroke="#171a1f" stroke-width="5"/><circle cx="690" cy="510" r="29" fill="#d9473f" stroke="#171a1f" stroke-width="5"/>
+  <text x="965" y="626" text-anchor="end" font-family="Arial, sans-serif" font-size="15" fill="#7a828b">M5_01</text>
+</svg>
