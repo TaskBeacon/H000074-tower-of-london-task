@@ -1,3 +1,4 @@
+import { PythonRandom } from "psyflow-web";
 import type { ReducedTrialRow } from "psyflow-web";
 
 const CAPACITIES = [3, 2, 1] as const;
@@ -183,26 +184,6 @@ export function validateProblems(rows: ProblemRow[]): Problem[] {
   return problems;
 }
 
-function seededShuffle<T>(items: T[], seed: number): T[] {
-  let state = seed >>> 0;
-  const random = () => {
-    state += 0x6d2b79f5;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-  const shuffled = [...items];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [
-      shuffled[swapIndex],
-      shuffled[index]
-    ];
-  }
-  return shuffled;
-}
-
 export function plans(
   rows: Problem[],
   options: {
@@ -223,7 +204,7 @@ export function plans(
     selected = ([2, 3, 4, 5] as MoveLoad[]).flatMap((load) =>
       selected.filter((row) => row.min_moves === load).slice(0, limit)
     );
-    selected = seededShuffle(selected, options.seed + 100);
+    selected = new PythonRandom(options.seed + 100).shuffle(selected);
   }
   return selected.map((row, index) => {
     const condition = `moves${row.min_moves}`;
@@ -245,11 +226,12 @@ const truthy = (value: unknown) =>
 
 function mean(rows: ReducedTrialRow[], field: string): number {
   const values = rows
+    .filter(row => row[field] != null && row[field] !== "")
     .map((row) => Number(row[field]))
     .filter(Number.isFinite);
   return values.length
     ? values.reduce((total, value) => total + value, 0) / values.length
-    : 0;
+    : Number.NaN;
 }
 
 export function summary(rows: ReducedTrialRow[]) {

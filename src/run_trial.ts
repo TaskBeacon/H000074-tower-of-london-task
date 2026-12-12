@@ -39,7 +39,8 @@ export function runTrial(
 ) {
   const { settings, stimBank } = options;
   const triggers = triggerMap(settings);
-  Object.entries({ ...plan, phase: "choice" }).forEach(([key, value]) =>
+  const keys = (settings.key_list as string[]).filter(key => key !== "space");
+  Object.entries({ ...plan, problem_phase: plan.phase, subject_id: settings.subject_id, run_mode: settings.preview_mode === "demo" ? "demo" : "human", phase: "choice" }).forEach(([key, value]) =>
     trial.setTrialState(key, value)
   );
 
@@ -67,7 +68,7 @@ export function runTrial(
   fixation.show({
     duration: fixationDuration,
     onset_trigger: triggers.fixation
-  });
+  }).to_dict();
 
   const goalDuration = duration(settings, "goal_preview_duration", 5);
   const goal = trial
@@ -87,7 +88,7 @@ export function runTrial(
   goal.show({
     duration: goalDuration,
     onset_trigger: triggers.goal_preview
-  });
+  }).to_dict();
 
   const planningWindow = duration(settings, "planning_window", 15);
   const planning = trial
@@ -112,7 +113,10 @@ export function runTrial(
     response_trigger: { space: triggers.planning_ready },
     timeout_trigger: triggers.planning_timeout,
     terminate_on_response: true
-  });
+  }).set_state({
+    response_trigger: (s: TrialSnapshot) => responseOf(s, "planning") ? triggers.planning_ready : null,
+    timeout_trigger: (s: TrialSnapshot) => responseOf(s, "planning") ? null : triggers.planning_timeout
+  }).to_dict();
 
   const choiceWindow = duration(settings, "choice_window", 5);
   const choice = trial
@@ -127,11 +131,11 @@ export function runTrial(
     choice,
     "choice",
     choiceWindow,
-    ["2", "3", "4", "5"],
+    keys,
     `choice_${plan.problem_id}`
   );
   choice.captureResponse({
-    keys: ["2", "3", "4", "5"],
+    keys: keys,
     correct_keys: [plan.correct_key],
     duration: choiceWindow,
     onset_trigger: triggers.choice,
@@ -143,7 +147,10 @@ export function runTrial(
     },
     timeout_trigger: triggers.choice_timeout,
     terminate_on_response: true
-  });
+  }).set_state({
+    response_trigger: (s: TrialSnapshot) => responseOf(s, "choice") ? triggers["response_" + responseOf(s, "choice")] : null,
+    timeout_trigger: (s: TrialSnapshot) => responseOf(s, "choice") ? null : triggers.choice_timeout
+  }).to_dict();
 
   if (plan.is_practice) {
     const feedbackDuration = duration(
@@ -171,26 +178,28 @@ export function runTrial(
     feedback.show({
       duration: feedbackDuration,
       onset_trigger: triggers.feedback
-    });
+    }).to_dict();
   }
 
   const itiDuration = duration(settings, "iti_duration", 0.75);
   const iti = trial.unit("iti").addStim(stimBank.get("blank"));
   context(iti, "iti", itiDuration, [], "blank");
-  iti.show({ duration: itiDuration, onset_trigger: triggers.iti });
+  iti.show({ duration: itiDuration, onset_trigger: triggers.iti }).to_dict();
 
   trial.finalize((snapshot, _runtime, helpers) => {
     const planningResponse = responseOf(snapshot, "planning");
     const response = responseOf(snapshot, "choice");
     const correct = response === plan.correct_key;
+    helpers.setTrialState("timed_out", response === null);
+    helpers.setTrialState("planning_timed_out", planningResponse === null);
     helpers.setTrialState("plan_ready", planningResponse === "space");
     helpers.setTrialState(
       "planning_rt",
-      snapshot.units.planning?.rt ?? null
+      planningResponse ? snapshot.units.planning?.rt ?? null : null
     );
     helpers.setTrialState("response_key", response ?? "");
-    helpers.setTrialState("choice_rt", snapshot.units.choice?.rt ?? null);
-    helpers.setTrialState("response_rt", snapshot.units.choice?.rt ?? null);
+    helpers.setTrialState("choice_rt", response ? snapshot.units.choice?.rt ?? null : null);
+    helpers.setTrialState("response_rt", response ? snapshot.units.choice?.rt ?? null : null);
     helpers.setTrialState("correct", correct);
     helpers.setTrialState(
       "outcome",

@@ -44,6 +44,7 @@ function waitScreen(
     trial_index: index,
     condition: id
   });
+  trial.excludeFromReduced();
   const unit = trial.unit(id).addStim(
     values
       ? (_snapshot, runtime) =>
@@ -103,6 +104,7 @@ function buildTrials(
   trials.push(
     waitScreen(stimBank, "good_bye", "good_bye", 9999, (rows) => {
       const result = summary(rows);
+      const seconds = (value: number) => Number.isFinite(value) ? value.toFixed(2) + " s" : "N/A";
       const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
       return {
         accuracy: percent(result.accuracy),
@@ -110,8 +112,8 @@ function buildTrials(
         moves3_accuracy: percent(result.moves3_accuracy),
         moves4_accuracy: percent(result.moves4_accuracy),
         moves5_accuracy: percent(result.moves5_accuracy),
-        planning_rt: result.planning_rt.toFixed(2),
-        choice_rt: result.choice_rt.toFixed(2)
+        planning_rt: seconds(result.planning_rt),
+        choice_rt: seconds(result.choice_rt)
       };
     })
   );

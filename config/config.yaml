@@ -1,10 +1,10 @@
 subinfo_fields:
   - {name: subject_id, type: int, constraints: {min: 101, max: 999, digits: 3}}
-subinfo_mapping: {subject_id: Participant ID}
+subinfo_mapping: {subject_id: Participant ID, Participant Information: Participant Information, registration_failed: Registration failed, registration_successful: Registration successful, invalid_input: "Invalid {field}"}
 window: {size: [1280, 800], units: deg, screen: 0, bg_color: white, fullscreen: false, monitor_width_cm: 35.5, monitor_distance_cm: 57}
 task:
   task_name: Tower of London Task
-  save_path: ./outputs/web
+  save_path: ./outputs/human
   language: English
   total_blocks: 2
   total_trials: 28
@@ -18,19 +18,19 @@ task:
   phase_order: [instruction, fixation, goal_preview, planning, choice, feedback, iti, practice_summary, good_bye]
 timing: {fixation_duration: 0.5, goal_preview_duration: 5.0, planning_window: 15.0, choice_window: 5.0, practice_feedback_duration: 0.75, iti_duration: 0.75}
 stimuli:
-  instruction: {type: text, font: Arial, text: "Find the minimum number of moves from START to GOAL.\n\nMove only the top ball on a peg. Move one ball at a time.\nThe left peg holds 3 balls, the middle peg 2, and the right peg 1.\n\nFirst study the GOAL. Then mentally plan the shortest sequence.\nPress SPACE when your plan is ready. Finally press 2, 3, 4, or 5.\n\nPress SPACE to begin practice.", color: black, height: 0.58, wrapWidth: 900, pos: [0, 0]}
+  instruction: {type: text, font: Arial, text: "Find the minimum number of moves from START to GOAL.\n\nMove only the top ball on a peg. Move one ball at a time.\nThe left peg holds 3 balls, the middle peg 2, and the right peg 1.\n\nFirst study the GOAL. Then mentally plan the shortest sequence.\nPress SPACE when your plan is ready. Finally press 2, 3, 4, or 5.\n\nPress SPACE to begin practice.", color: black, height: 0.58, wrapWidth: 25, pos: [0, 0]}
   fixation: {type: text, font: Arial, text: "+", color: black, height: 0.75, pos: [0, 0]}
   goal_board: {type: image, image: assets/problems/P2_goal.png, size: [15, 9.75], units: deg, pos: [0, 0]}
   problem_board: {type: image, image: assets/problems/P2.png, size: [15, 9.75], units: deg, pos: [0, 1.2]}
-  planning_prompt: {type: text, font: Arial, text: "Plan the shortest legal sequence. Press SPACE when ready.", color: black, height: 0.58, wrapWidth: 900, pos: [0, -5.25]}
-  choice_prompt: {type: text, font: Arial, text: "How many moves?       2       3       4       5\nPress the matching number key.", color: black, height: 0.58, wrapWidth: 900, pos: [0, -5.25]}
+  planning_prompt: {type: text, font: Arial, text: "Plan the shortest legal sequence. Press SPACE when ready.", color: black, height: 0.58, wrapWidth: 22, pos: [0, -5.25]}
+  choice_prompt: {type: text, font: Arial, text: "How many moves?       2       3       4       5\nPress the matching number key.", color: black, height: 0.58, wrapWidth: 24, pos: [0, -5.25]}
   feedback_correct: {type: text, font: Arial, text: CORRECT, color: "#16805a", height: 0.8, pos: [0, 0]}
   feedback_incorrect: {type: text, font: Arial, text: INCORRECT, color: "#b73535", height: 0.8, pos: [0, 0]}
   feedback_timeout: {type: text, font: Arial, text: TOO SLOW, color: "#9a6500", height: 0.8, pos: [0, 0]}
   blank: {type: text, font: Arial, text: "", color: black, height: 0.5, pos: [0, 0]}
-  practice_summary: {type: text, font: Arial, text: "Practice complete.\n\nStudy the goal, plan before responding, and choose the minimum move count.\nPress SPACE to begin the scored problems.", color: black, height: 0.62, wrapWidth: 900, pos: [0, 0]}
-  good_bye: {type: text, font: Arial, text: "Task complete\n\nOverall accuracy: {accuracy}\n2-move accuracy: {moves2_accuracy}\n3-move accuracy: {moves3_accuracy}\n4-move accuracy: {moves4_accuracy}\n5-move accuracy: {moves5_accuracy}\nMean planning time: {planning_rt} s\nMean correct choice RT: {choice_rt} s\n\nPress SPACE to exit.", color: black, height: 0.54, wrapWidth: 900, pos: [0, 0]}
+  practice_summary: {type: text, font: Arial, text: "Practice complete.\n\nStudy the goal, plan before responding, and choose the minimum move count.\nPress SPACE to begin the scored problems.", color: black, height: 0.62, wrapWidth: 23, pos: [0, 0]}
+  good_bye: {type: text, font: Arial, text: "Task complete\n\nOverall accuracy: {accuracy}\n2-move accuracy: {moves2_accuracy}\n3-move accuracy: {moves3_accuracy}\n4-move accuracy: {moves4_accuracy}\n5-move accuracy: {moves5_accuracy}\nMean planning time: {planning_rt}\nMean correct choice RT: {choice_rt}\n\nPress SPACE to exit.", color: black, height: 0.54, wrapWidth: 25, pos: [0, 0]}
 triggers:
   map: {experiment_start: 1, block_start: 10, fixation: 20, goal_preview: 30, planning: 40, planning_ready: 41, planning_timeout: 42, choice: 50, response_2: 52, response_3: 53, response_4: 54, response_5: 55, choice_timeout: 56, feedback: 60, iti: 70, block_end: 90, experiment_end: 99}
-  driver: {type: browser_event}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
